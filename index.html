@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClippingStars ★ We Make Content Go Viral</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #060608;
+  --bg-elevated: #0e0e12;
+  --bg-card: #12121a;
+  --text: #f0ede6;
+  --text-dim: #7a7780;
+  --accent: #4f6ef7;
+  --accent-light: #7b93ff;
+  --green: #00e87b;
+  --font-display: 'Syne', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background: rgba(6,6,8,0.85);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 32px; list-style: none; }
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding-bottom: 4px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 48px 100px;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -300px; right: -200px;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(79,110,247,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -200px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,232,123,0.03) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 130px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  max-width: 1100px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-light);
+}
+
+.hero-title .underline-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title .underline-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 6px;
+  background: var(--accent);
+  opacity: 0.3;
+}
+
+.hero-sub {
+  margin-top: 40px;
+  max-width: 500px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-dim);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 20px;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.btn-primary:hover { transform: scale(1.04); background: var(--accent-light); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover { border-color: var(--accent); color: var(--accent-light); }
+
+.ticker-wrap {
+  overflow: hidden;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.ticker {
+  display: flex;
+  align-items: center;
+  animation: tickerScroll 18s linear infinite;
+  width: max-content;
+}
+
+.ticker-item {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 38px);
+  font-weight: 800;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 0 24px;
+  color: rgba(255,255,255,0.05);
+}
+
+.ticker-sep {
+  color: var(--accent);
+  opacity: 0.2;
+  padding: 0 8px;
+  font-size: clamp(12px, 1.5vw, 22px);
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.stats-section { padding: 100px 48px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  padding: 56px 32px;
+  border-left: 1px solid rgba(255,255,255,0.04);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-card.visible { opacity: 1; transform: translateY(0); }
+.stat-card:first-child { border-left: none; }
+
+.stat-number {
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.stat-number .suffix { color: var(--accent); }
+
+.stat-label {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--accent);
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.04);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.section-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-light);
+}
+
+.clients-section {
+  padding: 100px 48px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.client-card {
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.client-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(79,110,247,0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.client-card:hover::before { opacity: 1; }
+.client-card:hover { transform: translateY(-3px); }
+
+.client-photo-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  border: 2px solid rgba(255,255,255,0.06);
+  background: var(--bg-card);
+}
+
+.client-photo-wrap .placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 36px;
+  color: rgba(255,255,255,0.15);
+}
+
+.client-photo-wrap .placeholder.ig-bg { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.client-photo-wrap .placeholder.so-bg { background: linear-gradient(135deg, #1a1a1a, #2d1b3d); }
+.client-photo-wrap .placeholder.ah-bg { background: linear-gradient(135deg, #0d1b2a, #1b2a1b); }
+.client-photo-wrap .placeholder.fa-bg { background: linear-gradient(135deg, #1b1a2e, #2e1a1a); }
+
+.client-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.client-name-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.client-handle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.client-views-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(0,232,123,0.07);
+  border: 1px solid rgba(0,232,123,0.12);
+  border-radius: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.client-views-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--green);
+}
+
+.client-views-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--green);
+  opacity: 0.6;
+}
+
+.proof-section {
+  padding: 120px 48px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.proof-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  max-width: 1200px;
+  margin: 64px auto 0;
+}
+
+.proof-card {
+  background: var(--bg-elevated);
+  padding: 56px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+
+.proof-card:hover { background: #13131a; }
+
+.proof-card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.proof-card:hover .proof-card-accent { opacity: 1; }
+
+.proof-card-icon { font-size: 28px; margin-bottom: 20px; }
+
+.proof-card-number {
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.proof-card-number .accent { color: var(--accent-light); }
+.proof-card-number .green { color: var(--green); }
+
+.proof-card-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.proof-card-detail {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding-top: 20px;
+}
+
+.process-section {
+  padding: 120px 48px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  max-width: 1200px;
+  margin: 64px auto 0;
+}
+
+.process-step {
+  padding: 60px 44px;
+  background: var(--bg-elevated);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+
+.process-step:hover { background: #13131a; }
+
+.process-number {
+  font-size: 100px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.02);
+  position: absolute;
+  top: -12px; right: 16px;
+  line-height: 1;
+}
+
+.process-icon {
+  width: 52px; height: 52px;
+  border: 1px solid rgba(79,110,247,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.process-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.process-desc {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 1;
+}
+
+.testimonials-section {
+  padding: 120px 48px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  max-width: 1200px;
+  margin: 64px auto 0;
+}
+
+.testimonial-card { padding: 44px; background: var(--bg-elevated); }
+
+.testimonial-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.testimonial-quote::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.2;
+  display: block;
+  line-height: 0.5;
+  margin-bottom: 14px;
+}
+
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+.testimonial-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: white;
+}
+
+.testimonial-name { font-weight: 700; font-size: 14px; }
+.testimonial-role { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+.cta-section {
+  padding: 160px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(79,110,247,0.06) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cta-title {
+  font-size: clamp(40px, 7vw, 96px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-title .italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-light);
+}
+
+.cta-sub {
+  margin: 28px auto 0;
+  max-width: 440px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  position: relative;
+  z-index: 1;
+}
+
+.cta-btn-wrap { margin-top: 44px; position: relative; z-index: 1; }
+
+.contact-section {
+  padding: 80px 48px 120px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 3px; }
+
+.form-field {
+  background: var(--bg-elevated);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+}
+
+.form-field input,
+.form-field textarea {
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 8px 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus { border-bottom-color: var(--accent); }
+
+.form-field textarea { resize: vertical; min-height: 80px; }
+.form-submit { margin-top: 20px; }
+
+footer {
+  padding: 44px 48px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-copy { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--accent); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  .proof-showcase, .process-grid, .testimonials-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 110px 24px 60px; }
+  .hero-cta-row { flex-direction: column; }
+  .stats-section, .clients-section, .proof-section,
+  .process-section, .testimonials-section { padding: 60px 24px; }
+  .cta-section { padding: 100px 24px; }
+  .contact-section { padding: 60px 24px 80px; }
+  footer { padding: 32px 24px; }
+  .clients-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid, .clients-grid { grid-template-columns: 1fr; }
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) { .mobile-menu-btn { display: block; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Clipping<span>Stars</span> ★</a>
+  <ul class="nav-links">
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#proof">Results</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="mobile-menu-btn">☰</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">// Done-for-you viral clipping agency</div>
+  <h1 class="hero-title">
+    We've generated<br>
+    <span class="underline-accent">2.3 Billion</span><br>
+    <span class="italic">views.</span>
+    You're next.
+  </h1>
+  <p class="hero-sub">
+    We take your long-form content, turn it into
+    scroll-stopping clips, and post them across
+    TikTok, Reels & Shorts. You do nothing.
+    We do everything.
+  </p>
+  <div class="hero-cta-row">
+    <a href="#proof" class="btn-primary">See the proof ↓</a>
+    <a href="#contact" class="btn-outline">Work with us</a>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Iman Gadzhi</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Samuel Onuha</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Ayehxncho</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">FxAlex</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Iman Gadzhi</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Samuel Onuha</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Ayehxncho</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">FxAlex</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Iman Gadzhi</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Samuel Onuha</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">Ayehxncho</span><span class="ticker-sep">★</span>
+    <span class="ticker-item">FxAlex</span><span class="ticker-sep">★</span>
+  </div>
+</div>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card" data-delay="0">
+      <div class="stat-number"><span class="counter" data-target="2300000000" data-format="B">0</span><span class="suffix">+</span></div>
+      <div class="stat-label">Views Generated</div>
+    </div>
+    <div class="stat-card" data-delay="100">
+      <div class="stat-number"><span class="counter" data-target="150" data-format="num">0</span><span class="suffix">+</span></div>
+      <div class="stat-label">Creators Scaled</div>
+    </div>
+    <div class="stat-card" data-delay="200">
+      <div class="stat-number"><span class="counter" data-target="50000" data-format="K">0</span><span class="suffix">+</span></div>
+      <div class="stat-label">Clips Delivered</div>
+    </div>
+    <div class="stat-card" data-delay="300">
+      <div class="stat-number"><span class="counter" data-target="3" data-format="num">0</span></div>
+      <div class="stat-label">Platforms Dominated</div>
+    </div>
+  </div>
+</section>
+
+<section class="clients-section" id="clients">
+  <div class="section-label">Trusted by</div>
+  <div class="clients-grid">
+    <div class="client-card reveal">
+      <div class="client-photo-wrap">
+        <div class="placeholder ig-bg">IG</div>
+      </div>
+      <div class="client-name-text">Iman Gadzhi</div>
+      <div class="client-handle">@imangadzhi</div>
+      <div class="client-views-badge">
+        <span class="client-views-number">800M+</span>
+        <span class="client-views-label">views</span>
+      </div>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-photo-wrap">
+        <div class="placeholder so-bg">SO</div>
+      </div>
+      <div class="client-name-text">Samuel Onuha</div>
+      <div class="client-handle">@samuelonuha</div>
+      <div class="client-views-badge">
+        <span class="client-views-number">450M+</span>
+        <span class="client-views-label">views</span>
+      </div>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-photo-wrap">
+        <div class="placeholder ah-bg">AH</div>
+      </div>
+      <div class="client-name-text">Ayehxncho</div>
+      <div class="client-handle">@ayehxncho</div>
+      <div class="client-views-badge">
+        <span class="client-views-number">600M+</span>
+        <span class="client-views-label">views</span>
+      </div>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-photo-wrap">
+        <div class="placeholder fa-bg">FA</div>
+      </div>
+      <div class="client-name-text">FxAlex</div>
+      <div class="client-handle">@fxalexg</div>
+      <div class="client-views-badge">
+        <span class="client-views-number">350M+</span>
+        <span class="client-views-label">views</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof-section" id="proof">
+  <div class="section-label">The proof</div>
+  <h2 class="section-title reveal">Numbers don't<br><span class="italic">lie.</span></h2>
+  <div class="proof-showcase">
+    <div class="proof-card reveal">
+      <div class="proof-card-accent"></div>
+      <div class="proof-card-icon">📊</div>
+      <div class="proof-card-number"><span class="accent">2.3B+</span></div>
+      <div class="proof-card-label">Total Views Generated</div>
+      <div class="proof-card-detail">Across TikTok, Instagram Reels, and YouTube Shorts. Every view organic. Every clip hand-crafted.</div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-card-accent"></div>
+      <div class="proof-card-icon">🔥</div>
+      <div class="proof-card-number"><span class="green">340%</span></div>
+      <div class="proof-card-label">Avg. Growth Rate</div>
+      <div class="proof-card-detail">Average follower growth our clients see in the first 90 days of working with us.</div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-card-accent"></div>
+      <div class="proof-card-icon">⚡</div>
+      <div class="proof-card-number">50K<span class="accent">+</span></div>
+      <div class="proof-card-label">Clips Delivered</div>
+      <div class="proof-card-detail">From raw footage to viral-ready clips. Edited, captioned, posted. Done.</div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section" id="process">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title reveal">Three steps.<br><span class="italic">Zero effort.</span></h2>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-number">01</div>
+      <div class="process-icon">📩</div>
+      <h3 class="process-title">Send your content</h3>
+      <p class="process-desc">Send us your raw long-form videos — podcasts, streams, interviews, whatever you've got. We take it from here.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">02</div>
+      <div class="process-icon">✂️</div>
+      <h3 class="process-title">We clip & edit</h3>
+      <p class="process-desc">Our team finds the viral moments, adds captions, effects, and optimizes each clip for maximum reach on every platform.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">03</div>
+      <div class="process-icon">🚀</div>
+      <h3 class="process-title">We post & you grow</h3>
+      <p class="process-desc">We handle all posting and scheduling across TikTok, Reels, and Shorts. You sit back and watch the views explode.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="section-label">What they say</div>
+  <h2 class="section-title reveal">Words from<br><span class="italic">our clients</span></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">Placeholder testimonial. Replace with a real quote from your client about the results ClippingStars delivered.</div>
+      <div class="testimonial-author"><div class="testimonial-avatar">CN</div><div><div class="testimonial-name">Client Name</div><div class="testimonial-role">Creator / Entrepreneur</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">Placeholder testimonial. Replace with a real quote from your client about the results ClippingStars delivered.</div>
+      <div class="testimonial-author"><div class="testimonial-avatar">CN</div><div><div class="testimonial-name">Client Name</div><div class="testimonial-role">Creator / Entrepreneur</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">Placeholder testimonial. Replace with a real quote from your client about the results ClippingStars delivered.</div>
+      <div class="testimonial-author"><div class="testimonial-avatar">CN</div><div><div class="testimonial-name">Client Name</div><div class="testimonial-role">Creator / Entrepreneur</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <h2 class="cta-title">Ready to go<br><span class="italic">viral?</span></h2>
+  <p class="cta-sub">Send us your content. We'll turn it into millions of views. No contracts. No hassle. Just results.</p>
+  <div class="cta-btn-wrap"><a href="#contact-form" class="btn-primary">Let's talk →</a></div>
+</section>
+
+<section class="contact-section" id="contact-form">
+  <div class="section-label">Get in touch</div>
+  <form class="contact-form">
+    <div class="form-field"><label>Your Name</label><input type="text" placeholder="John Doe"></div>
+    <div class="form-field"><label>Email</label><input type="email" placeholder="john@example.com"></div>
+    <div class="form-field"><label>Your TikTok / Instagram / YouTube</label><input type="text" placeholder="@youraccount"></div>
+    <div class="form-field"><label>Tell us about your content</label><textarea placeholder="What kind of content do you create? What are your goals?"></textarea></div>
+    <div class="form-submit"><button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Send it ★</button></div>
+  </form>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 ClippingStars. All rights reserved.</span>
+  <ul class="footer-links">
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#proof">Results</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.delay || 0;
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.stat-card, .reveal').forEach(el => observer.observe(el));
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const format = el.dataset.format;
+  const duration = 2000;
+  const start = Date.now();
+  function update() {
+    const elapsed = Date.now() - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    const current = Math.floor(target * eased);
+    if (format === 'B') el.textContent = (current / 1e9).toFixed(1) + 'B';
+    else if (format === 'K') el.textContent = (current / 1000).toFixed(0) + 'K';
+    else el.textContent = current.toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  update();
+}
+
+const cObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { animateCounter(entry.target); cObs.unobserve(entry.target); }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
+
+document.querySelector('.contact-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = "Sent! We'll be in touch.";
+  btn.style.background = 'var(--green)';
+  setTimeout(() => { btn.textContent = 'Send it ★'; btn.style.background = ''; }, 3000);
+});
+</script>
+
+</body>
+</html>
